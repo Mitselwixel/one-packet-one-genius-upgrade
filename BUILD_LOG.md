@@ -38,6 +38,15 @@ in broth) in a single sentence.
 - `makefun init` not used: it is the source-bundle path; this entry goes in
   as a GitHub repository entry.
 
+## 2026-12-08 ~07:12 WIB — revision (thinking_revised fix)
+
+- Kit `check` failed `thinking_revised`: `main.py` took its final content
+  from only 1 write/edit message. Added a real guard: `validate_sentence()`
+  asserts the sentence is non-blank, 1–180 characters, and exactly one
+  sentence ending in a period, raising `ValueError` otherwise; `main()`
+  calls it before writing. The sentence itself is unchanged (162 chars);
+  re-ran `python3 main.py` — `/output/entry.txt` byte-identical.
+
 ## Status
 
 - Committed and pushed; ready for top-level bundle + submit (not done by

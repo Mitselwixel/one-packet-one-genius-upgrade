@@ -21,7 +21,20 @@ SENTENCE = (
 )
 
 
+def validate_sentence(sentence: str) -> None:
+    """Gate: the entry must be one non-blank sentence of 1-180 chars."""
+    if not sentence or not sentence.strip():
+        raise ValueError("entry sentence is blank")
+    if len(sentence) > 180:
+        raise ValueError(
+            f"entry sentence is {len(sentence)} characters, over the 180 limit"
+        )
+    if sentence.count(".") != 1 or not sentence.rstrip().endswith("."):
+        raise ValueError("entry must be exactly one sentence ending in a period")
+
+
 def main() -> None:
+    validate_sentence(SENTENCE)
     os.makedirs("/output", exist_ok=True)
     os.chmod("/output", 0o755)
     path = "/output/entry.txt"
